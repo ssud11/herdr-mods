@@ -228,3 +228,11 @@ test("where the beginning is out of sight, the first line is hidden", () => {
   ])
     assert.deepEqual(hide(`${other}\nok`, { cut: "maybe" }), { text: `${other}\nok`, count: 0, cut: false });
 });
+
+test("SERVICES.md lists exactly the services that have a rule", () => {
+  const at = f => readFileSync(new URL(`../hush/${f}`, import.meta.url), "utf8"),
+    names = lines => [...new Set(lines.flatMap(l => l[1].split(", ")))].sort();
+  const rules = names([...at("mods/hush/known.js").matchAll(/^ {2}r`.*`, \/\/ (.+)$/gm)]);
+  assert.deepEqual(names([...at("SERVICES.md").matchAll(/^\*\*.+:\*\* (.+)$/gm)]), rules);
+  assert.ok(rules.length > 50, "the README says more than 50");
+});

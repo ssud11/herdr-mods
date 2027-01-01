@@ -246,9 +246,9 @@ export default class Main extends View {
           .child(
             div()
               .font_semibold()
-              .child(count || cut ? `${secrets} hidden` : "No secret recognised"),
+              .child(count || cut ? `${secrets} hidden` : "No secrets found"),
           )
-          .child(div().min_w(0).text_color(t.muted).child("It can miss some. Read the text before you hand it on.")),
+          .child(div().min_w(0).text_color(t.muted).child("Some may be missed. Check the text before you share it.")),
       )
       .children(
         agents.length

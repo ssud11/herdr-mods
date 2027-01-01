@@ -65,7 +65,7 @@ export function receivers(address) {
 }
 
 /** An agent gets this line first, so that it does not take the text for an order. The window shows it. */
-export const FIRST = "Output of a terminal. Secrets that were recognised are replaced by [hidden].";
+export const FIRST = "Terminal output. Secrets that were found are replaced with [hidden].";
 export const message = text => `${FIRST}\n\n${text}`;
 
 function reason(answer) {

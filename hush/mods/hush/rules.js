@@ -35,6 +35,8 @@ function* group(m, n, offset = 0) {
 
 // ---- a name, a sign and a value -------------------------------------------------------------------
 
+/** session:727cd665, the short number by which a program names one of its sessions. A secret one is longer. */
+const SHORT_SESSION = /\bsess(?:ion)? (?=\d*[a-f])[\da-f]{6,12}$/i;
 const SIGN = /=>|:=|={1,3}|!==?|[:：＝](?!:|\/\/)/g,
   /** What may stand between a name and its sign: closing quotes and brackets, marks of Markdown, spaces. */
   BETWEEN = /(?:\\{0,3}["'`\])*]){0,4}[ \t]{0,40}$/,
@@ -65,7 +67,7 @@ function* named(s) {
     const at = m.index - between.length,
       from = m.index + m[0].length + /^[ \t]*\*{0,2}[ \t]*/.exec(s.slice(m.index + m[0].length, lineEnd))[0].length,
       value = valueOf(s, { name, kind, at, from, sign: m[0], between, lineStart, lineEnd });
-    if (!value) continue;
+    if (!value || (kind === "maybe" && SHORT_SESSION.test(`${name} ${s.slice(value.from, value.to)}`))) continue;
     yield [value.from, value.to];
     signs.lastIndex = Math.max(signs.lastIndex, value.to);
   }

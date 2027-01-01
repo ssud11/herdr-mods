@@ -118,7 +118,7 @@ Nothing else was changed. Herdr itself keeps the name in its list of mods it has
 
 ### Tried with
 
-Herdr 0.1.21 on Linux. **Not tried yet on macOS and Windows.** It uses nothing that is special to one system, but if you run it there, please [say how it went](https://github.com/ssud11/herdr-mods/issues).
+Herdr 0.1.21 on Linux, and the Herdr app on Windows. **Not tried yet on macOS.** It uses nothing that is special to one system, but if you run it there, please [say how it went](https://github.com/ssud11/herdr-mods/issues).
 
 ## Tests
 

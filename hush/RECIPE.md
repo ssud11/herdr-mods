@@ -44,7 +44,7 @@ Placed as a block in a layout it is a button instead: the eye and "Hide secrets"
 - Herdr stops a drawing after 50 ms. Only names are searched while drawing, each once.
 - On Windows a program takes at most 32,767 letters, so the text ends at 16,000.
 - It never says that a text is safe. Keep it that way.
-- Tried with Herdr 0.1.21 on Linux, not yet on macOS and Windows.
+- Tried with Herdr 0.1.21 on Linux and with the Herdr app on Windows, not yet on macOS.
 
 ## Done when
 

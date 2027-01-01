@@ -195,6 +195,7 @@ export const SECRET = {
     `curl -H 'X-Api-Key: «abc123»' https://api.example.com`,
     `{"Authorization": "token «abc123»"}`,
     `Cookie: «session=abc; theme=dark»`,
+    `session=«8f14e45fceea167a5a36dedd4bea2543»`,
     `Set-Cookie: «sid=s%3Aabc; Path=/; HttpOnly»`,
     `curl -u anna:«hunter2» https://example.com`,
     `curl -s --user "anna:«two words»" https://example.com`,
@@ -414,6 +415,8 @@ export const READABLE = {
     `dotnet publish -p:Version=1.2.3`,
     `Press any key to continue`,
     `hotkey: ctrl-shift-h`,
+    `{"talk":"session:7c21ab90","upto":"2027-01-01"}`,
+    `session: 7c21ab90`,
   ],
 };
 

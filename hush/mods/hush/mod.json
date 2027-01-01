@@ -1,0 +1,8 @@
+{
+  "title": "Hush",
+  "place": "none",
+  "overlay": { "kind": "dialog", "width": 0.74, "height": 0.86 },
+  "palette": [
+    { "title": "Show this terminal with secrets hidden", "command": "mod.open", "args": { "name": "hush" }, "words": "hush redact mask password token share agent copy" }
+  ]
+}
